@@ -17,7 +17,7 @@ window.PORTFOLIO = {
       "Web Development",
       "Performance Marketing"
     ],
-    "intro": "Marketing designer, web developer and Founder & Managing Director of NanoFly InfoTech — building high-converting websites, billing and inventory software and performance campaigns for export brands. Awarded an international business trip to Malaysia by JPR Exports as a performance incentive.",
+    "intro": "Marketing designer, web developer and Founder & Managing Director of NanoFly InfoTech — building high-converting websites, personal finance products like Nano Wealth, billing and inventory software and performance campaigns for export brands. Awarded an international business trip to Malaysia by JPR Exports as a performance incentive.",
     "leadership": {
       "kicker": "Leadership",
       "title": "Founder & Managing Director, NanoFly InfoTech",
@@ -52,7 +52,9 @@ window.PORTFOLIO = {
       "Performance Marketing",
       "Brand & Campaign Design",
       "Public Speaking",
-      "Team Leadership"
+      "Team Collaboration",
+      "Team Leadership",
+      "Team Coordination"
     ]
   },
   "education": [
@@ -65,14 +67,14 @@ window.PORTFOLIO = {
     },
     {
       "school": "Kumarappa Chettiar’s Memorial Matric Hr. Sec School",
-      "place": "",
+      "place": "Nilakottai",
       "degree": "Higher Secondary Certificate (12th)",
       "period": "June 2022",
       "score": "81.3%"
     },
     {
       "school": "Apoorva School of Excellence",
-      "place": "",
+      "place": "Vadipatti",
       "degree": "Secondary School Certificate (10th)",
       "period": "June 2020",
       "score": "95.6%"
@@ -87,7 +89,7 @@ window.PORTFOLIO = {
         "Lead marketing design, digital creative execution and performance-focused campaigns for export and corporate brands.",
         "Worked on the Kalimark Exports Project, supporting digital marketing, creative assets, website initiatives and Malaysia-market activities.",
         "Received an international business trip to Malaysia as a performance incentive for contributions to the Kalimark Exports Project.",
-        "Partnered with brands including Kalimark, Kingdom Plastics and Torino to strengthen their digital and visual presence.",
+        "Partnered with brands including Kalimark, Kingdom Plastics and Go Laban to strengthen their digital and visual presence.",
         "Designed and developed high-converting business websites and created automated email systems for brand communication."
       ]
     },
@@ -109,42 +111,205 @@ window.PORTFOLIO = {
         "Created visual designs for marketing and promotional campaigns.",
         "Contributed to website improvements and digital client projects."
       ]
-    },
-    {
-      "company": "X4plore",
-      "role": "Intern",
-      "period": "February 2025 – May 2025",
-      "points": [
-        "Contributed to customer outreach, content improvement and website tutorial development.",
-        "Created impactful marketing content to support digital communication."
-      ]
     }
   ],
   "projects": [
     {
+      "id": "nano-wealth",
+      "category": "software",
+      "cover": "",
+      "images": [],
+      "title": "Nano Wealth",
+      "year": "2026",
+      "genre": "Fintech • Personal Finance • Web, Android & Windows",
+      "logline": "A privacy-first personal finance & expense tracker built by NanoFly InfoTech — track income, expenses, SIPs, loans and goals, stored in your own Google Sheet.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Google Sheets API",
+        "PWA",
+        "Android APK",
+        "Windows EXE"
+      ],
+      "build": [
+        "Built Nano Wealth as a flagship NanoFly InfoTech product — a free-to-start personal finance app where every user’s financial data lives privately in their own Google Sheet (non-sensitive drive.file scope).",
+        "Engineered interactive tracking for Income, Expenses, Investments (SIPs, FDs, Gold, Stocks), Loans & EMIs, Debts and Goals with dark/light themes and a built-in 24-hour Demo Mode.",
+        "Shipped across Web PWA, Android APK/Google Play package and Windows desktop installer alongside 15+ free Indian financial calculators (SIP, EMI, FD, RD, PPF, CAGR, GST) and personal finance guides."
+      ],
+      "features": [
+        "Net worth, cash flow & financial health score dashboard",
+        "Zero server-side data storage — your Google Sheet is your database",
+        "15+ financial calculators, dark & light themes and built-in Demo Mode",
+        "Available as Web PWA, Android APK/Play AAB and Windows EXE"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "nanoflyinfotech.com/nanowealth"
+        },
+        {
+          "value": "15+",
+          "label": "Free financial calculators & guides"
+        },
+        {
+          "value": "3",
+          "label": "Platforms: Web PWA, Android & Windows"
+        }
+      ],
+      "link": "https://nanoflyinfotech.com/nanowealth/",
+      "linkLabel": "nanoflyinfotech.com/nanowealth",
+      "caseStudy": {
+        "tag": "Product Growth Case Study · Fintech SaaS",
+        "steps": [
+          {
+            "label": "01 · Objective",
+            "text": "Eliminate server-side financial data lock-in by giving Indian households a private net-worth, SIP, loan, and expense tracker stored inside their own Google Sheet."
+          },
+          {
+            "label": "02 · Architecture & UX",
+            "text": "Engineered client-side Google Sheets OAuth integration with non-sensitive drive.file scope, dark/light themes, and a zero-signup 24-hour Demo Mode for instant testing."
+          },
+          {
+            "label": "03 · Organic Funnel",
+            "text": "Built 15+ free Indian financial calculators (SIP, EMI, FD, RD, PPF, CAGR, GST) and personal finance guides to bring search traffic directly into Nano Wealth."
+          },
+          {
+            "label": "04 · Outcome",
+            "text": "Shipped live across Web PWA, Android APK / Play AAB, and Windows EXE under NanoFly InfoTech with full multi-platform adoption."
+          }
+        ]
+      },
+      "palette": {
+        "from": "#1b0d14",
+        "via": "#a83a14",
+        "to": "#090608",
+        "accent": "#ed5b2d"
+      },
+      "motif": "nodes"
+    },
+    {
+      "id": "sethu-ad-campaigns",
+      "category": "ads",
+      "cover": "",
+      "images": [],
+      "title": "Sethu Paid Ads — Case Study",
+      "year": "2025–2026",
+      "genre": "Google & Meta Paid Ads • Case Study",
+      "logline": "Multi-channel Google Search & Display, Instagram, and Facebook paid ad campaigns generating 4,95,193 views and 18,157+ clicks for Sethu Merit Scholarship Test & Admissions.",
+      "stack": [
+        "Google Ads",
+        "Meta Ads",
+        "IG & FB",
+        "Creatives"
+      ],
+      "build": [
+        "Planned and executed end-to-end paid acquisition campaigns for Sethu Institute of Technology’s Sethu Merit Scholarship Test (sethumerittest.in) and B.E./B.Tech Admissions via NanoFly InfoTech.",
+        "Managed Google Responsive Search & Display Ads alongside multi-wave Instagram and Facebook promotions targeting +2 State Board, CBSE and ICSE students and parents.",
+        "Designed high-contrast scholarship criteria flyers, admission course posters, QR registration creatives, and delivered weekly/milestone client performance reports."
+      ],
+      "features": [
+        "4,95,193 total SMT campaign reach across Instagram, Facebook & Google",
+        "1,11,554 Google Ads impressions & 12,341 link clicks (~11.1% overall CTR)",
+        "2,02,090 Meta campaign views across the first 7 promotional waves",
+        "Full-funnel ad creatives + responsive search copy under sethumerittest.in"
+      ],
+      "metrics": [
+        {
+          "value": "4,95,193",
+          "label": "Total SMT reach (IG, FB & Google)"
+        },
+        {
+          "value": "18,157",
+          "label": "Paid link clicks (SMT 2025)"
+        },
+        {
+          "value": "1,11,554",
+          "label": "Google Ads impressions (SMT + Adm)"
+        },
+        {
+          "value": "12,341",
+          "label": "Google Ads clicks (~11.1% CTR)"
+        }
+      ],
+      "caseStudy": {
+        "tag": "Paid Ads Case Study · Google + Meta",
+        "steps": [
+          {
+            "label": "01 · Objective",
+            "text": "Maximize student awareness and online registrations at sethumerittest.in for the Sethu Merit Scholarship Test 2025–26 (up to ₹2L merit scholarship) and B.E./B.Tech Admissions."
+          },
+          {
+            "label": "02 · Channel & Targeting",
+            "text": "Combined high-intent Google Responsive Search & Display Ads with 7+ timed Instagram and Facebook paid promotion waves reaching +2 State Board, CBSE, and ICSE students."
+          },
+          {
+            "label": "03 · Creatives & Messaging",
+            "text": "Produced QR-linked scholarship criteria flyers, department admission posters, countdown reminders, and responsive search copy focused on 100% merit scholarship benefits."
+          },
+          {
+            "label": "04 · Verified Performance",
+            "text": "Delivered 4,95,193 total SMT views and 18,157 paid clicks across Instagram, Facebook & Google Ads, plus 5,860 Admission Search/Display impressions and 305 clicks."
+          }
+        ],
+        "channels": [
+          {
+            "channel": "Google Ads · SMT 2025",
+            "reach": "1,05,694 Impressions",
+            "clicks": "12,036 Clicks (~11.4% CTR)"
+          },
+          {
+            "channel": "Google Ads · Admissions",
+            "reach": "5,860 Impressions",
+            "clicks": "305 Link Clicks (~5.2% CTR)"
+          },
+          {
+            "channel": "Instagram Promotion",
+            "reach": "1,31,446 Paid (2,20,311 Total)",
+            "clicks": "2,283 Paid Link Clicks"
+          },
+          {
+            "channel": "Facebook Promotion",
+            "reach": "1,07,893 Paid (1,69,188 Total)",
+            "clicks": "3,838 Paid Link Clicks"
+          }
+        ]
+      },
+      "link": "https://nanoflyinfotech.com",
+      "linkLabel": "nanoflyinfotech.com",
+      "palette": {
+        "from": "#1a1403",
+        "via": "#7a5a06",
+        "to": "#080706",
+        "accent": "#ffc83d"
+      },
+      "motif": "nodes"
+    },
+    {
       "id": "kalimark-exports",
+      "category": "design",
       "cover": "",
       "images": [],
       "title": "Kalimark Exports",
       "year": "2026",
       "genre": "Export Brand • Digital Marketing • Web",
-      "logline": "The flagship production: digital marketing, creative assets and a job portal for Kalimark — the project that earned the Malaysia trip.",
+      "logline": "The flagship production: digital marketing, creative assets and international presence for Kalimark — the project that earned the Malaysia trip.",
       "stack": [
         "Digital Marketing",
         "Creative Design",
-        "Job Portal",
+        "Export Branding",
         "Web"
       ],
       "build": [
         "Worked on the Kalimark Exports Project at JPR Exports, supporting digital marketing, creative assets, website initiatives and Malaysia-market activities.",
-        "Built a dedicated Kalimark Job Portal to support recruitment and job-related digital requirements.",
+        "Built a dedicated Kalimark Job Portal and Malaysia-facing product showcase to support brand growth and export operations.",
         "Contributions to this project earned an international business trip to Malaysia from JPR Exports as a performance incentive."
       ],
       "features": [
         "Digital marketing & campaign creative",
+        "Malaysia-facing product & heritage showcase",
         "Dedicated recruitment job portal",
-        "Website initiatives for the brand",
-        "Malaysia-market activities"
+        "International market activities"
       ],
       "metrics": [
         {
@@ -156,10 +321,33 @@ window.PORTFOLIO = {
           "label": "Exports — performance incentive"
         },
         {
-          "value": "2026",
-          "label": "delivered at JPR Exports"
+          "value": "LIVE",
+          "label": "kalimarkexports.com"
         }
       ],
+      "link": "https://kalimarkexports.com",
+      "linkLabel": "kalimarkexports.com",
+      "caseStudy": {
+        "tag": "Export Growth Case Study · Malaysia",
+        "steps": [
+          {
+            "label": "01 · Objective",
+            "text": "Position 100+ year-old heritage soda brand Kalimark (Bovonto, Vibro, Club Soda) for Malaysian retail discovery, F&B partner deals, and B2B distributor onboarding."
+          },
+          {
+            "label": "02 · Export Strategy",
+            "text": "Shaped a 5-stage export GTM roadmap spanning FSSAI/Halal trust signals, heritage storytelling since 1916, diaspora hub outreach, and targeted Meta & Google campaign direction."
+          },
+          {
+            "label": "03 · Creative & Web",
+            "text": "Built the dedicated Kalimark Malaysia web experience showcasing flagship bottle formats alongside high-contrast beverage creatives and partner enquiry touchpoints."
+          },
+          {
+            "label": "04 · Outcome",
+            "text": "Shipped live international brand presence at kalimarkexports.com/malaysia and earned a performance-incentive Malaysia business trip from JPR Exports."
+          }
+        ]
+      },
       "palette": {
         "from": "#04121f",
         "via": "#0f4c6e",
@@ -169,7 +357,675 @@ window.PORTFOLIO = {
       "motif": "globe"
     },
     {
+      "id": "kalimark-website",
+      "category": "web",
+      "cover": "assets/projects/kalimark-website/02-heritage-story.jpg",
+      "images": [],
+      "title": "Kalimark Malaysia Website",
+      "year": "2026",
+      "genre": "Export Brand • Web • Kalimark",
+      "logline": "The Kalimark Malaysia brand website — showcasing 100+ years of South Indian soda heritage, Bovonto, Vibro and Club Soda for international partners.",
+      "stack": [
+        "Web Design",
+        "Web Development",
+        "Kalimark",
+        "JPR Exports"
+      ],
+      "build": [
+        "Developed the Kalimark Malaysia website as part of the Kalimark Exports project at JPR Exports.",
+        "Showcased flagship products (Bovonto, Vibro, Club Soda), certifications (FSSAI, Halal, ISO) and distributor onboarding for the Malaysia market."
+      ],
+      "features": [
+        "Brand website for Kalimark Malaysia",
+        "Aligned with export campaign creative",
+        "Product showcase & distributor enquiry flow"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "kalimarkexports.com/malaysia"
+        },
+        {
+          "value": "✈",
+          "label": "Part of the Malaysia-trip project"
+        }
+      ],
+      "link": "https://kalimarkexports.com/malaysia/",
+      "linkLabel": "kalimarkexports.com/malaysia",
+      "palette": {
+        "from": "#04121f",
+        "via": "#0f4c6e",
+        "to": "#05080d",
+        "accent": "#7ee0ff"
+      },
+      "motif": "browser"
+    },
+    {
+      "id": "biller-bro",
+      "category": "software",
+      "cover": "",
+      "images": [],
+      "title": "Biller Bro",
+      "year": "2026",
+      "genre": "Software • Billing & Inventory • Business Tools",
+      "logline": "Billing, stock, customer and van-sales delivery software built for JPR Exports brands — running across Web PWA, Android APK and Windows EXE.",
+      "stack": [
+        "Billing Software",
+        "Inventory Management",
+        "PWA",
+        "Android & Windows",
+        "Google Apps Script"
+      ],
+      "build": [
+        "Built Biller Bro, a multi-company billing and inventory management product at JPR Exports, and shipped it live at jprexports.com/billerbro.",
+        "Engineered real-time warehouse vs delivery stock tracking, quotations, GST invoicing, collections, goods movement and owner analytics across web, Android APK and Windows desktop builds."
+      ],
+      "features": [
+        "Invoicing, quotations, collections & outstanding tracking",
+        "Warehouse stock vs van-sales delivery tracking",
+        "Multi-company Owner Portal & role-based permissions",
+        "Cross-platform: Web PWA, Android APK & Windows EXE"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "jprexports.com/billerbro"
+        },
+        {
+          "value": "3",
+          "label": "Platforms: Web, Android & Windows"
+        }
+      ],
+      "link": "https://jprexports.com/billerbro",
+      "linkLabel": "jprexports.com/billerbro",
+      "palette": {
+        "from": "#1a0d02",
+        "via": "#8a4a07",
+        "to": "#0a0806",
+        "accent": "#ffb547"
+      },
+      "motif": "invoice"
+    },
+    {
+      "id": "go-laban-inventory",
+      "category": "software",
+      "cover": "",
+      "images": [],
+      "title": "Go Laban Inventory Management",
+      "year": "2026",
+      "genre": "Software • Franchise POS & Inventory • Business Tools",
+      "logline": "Multi-branch franchise POS billing, ingredient stock tracking, stock transfers and payout portal built for Go Laban outlets.",
+      "stack": [
+        "POS Billing",
+        "Inventory Management",
+        "PWA",
+        "Android & Windows",
+        "Google Apps Script"
+      ],
+      "build": [
+        "Built a complete franchise POS, ingredient inventory and branch comparison system for Go Laban at golaban.com/golaban-portal.",
+        "Implemented Head Office overview analytics, branch-wise sales & cost tracking, recipe-based ingredient stock counts, 80mm thermal bill printing and franchise payout ledgers."
+      ],
+      "features": [
+        "Head office overview & multi-branch sales comparison",
+        "Touch-friendly retail & bulk POS with 80mm thermal receipts",
+        "Recipe-linked ingredient stock, transfers & low-stock alerts",
+        "Live portal plus Android APK & Windows desktop apps"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "golaban.com/golaban-portal"
+        },
+        {
+          "value": "POS",
+          "label": "Retail & franchise inventory suite"
+        }
+      ],
+      "link": "https://golaban.com/golaban-portal/",
+      "linkLabel": "golaban.com/golaban-portal",
+      "palette": {
+        "from": "#1c0f06",
+        "via": "#6b2f0a",
+        "to": "#0a0706",
+        "accent": "#ff8a5c"
+      },
+      "motif": "invoice"
+    },
+    {
+      "id": "go-laban",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "Go Laban Website",
+      "year": "2026",
+      "genre": "Food Brand • Web • Madurai",
+      "logline": "The Go Laban website — showcasing Dubai’s viral Laban desserts, interactive build-your-bowl menu and franchise onboarding.",
+      "stack": [
+        "Web Design",
+        "Web Development",
+        "Brand UI",
+        "WhatsApp Ordering"
+      ],
+      "build": [
+        "Designed and developed the official Go Laban brand website, interactive menu builder and franchise enquiry portal.",
+        "Paired high-contrast dessert photography with a custom bowl configurator and direct WhatsApp ordering flow."
+      ],
+      "features": [
+        "Interactive build-your-bowl menu & flavour selector",
+        "Franchise expansion & brand story pages",
+        "Conversion-focused mobile & desktop experience"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "golaban.com"
+        },
+        {
+          "value": "18",
+          "label": "Custom base × flavour combinations"
+        }
+      ],
+      "link": "https://golaban.com",
+      "linkLabel": "golaban.com",
+      "caseStudy": {
+        "tag": "D2C & Franchise Case Study · Madurai",
+        "steps": [
+          {
+            "label": "01 · Objective",
+            "text": "Turn Go Laban’s artisanal Dubai-inspired Laban desserts into a cohesive digital brand capable of driving walk-ins, direct WhatsApp orders, and new franchise enquiries."
+          },
+          {
+            "label": "02 · Funnel & Creative",
+            "text": "Paired macro dessert visuals with an interactive 18-combination Build-Your-Bowl explorer and a dedicated franchise landing page highlighting investment & brand appeal."
+          },
+          {
+            "label": "03 · Store Operations",
+            "text": "Linked customer brand demand directly to a custom Head Office POS, 80mm thermal billing, and live ingredient stock software running at golaban.com/golaban-portal."
+          },
+          {
+            "label": "04 · Outcome",
+            "text": "Unified D2C dessert marketing with operational software across outlets, streamlining order flow and branch visibility."
+          }
+        ]
+      },
+      "palette": {
+        "from": "#120822",
+        "via": "#3d1a6e",
+        "to": "#07060c",
+        "accent": "#b98bff"
+      },
+      "motif": "browser"
+    },
+    {
+      "id": "jpr-exports",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "JPR Exports Website",
+      "year": "2026",
+      "genre": "Corporate • Export • Web",
+      "logline": "The corporate, export-facing website, live trade currency converter and staff console that anchor JPR Exports’ digital presence.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "build": [
+        "Designed and developed the corporate and export-facing website supporting JPR Exports’ international trade and consulting services.",
+        "Built supporting trade utilities including a 170+ currency exchange tool, Biller Bro showcase, staff console and automated brand email workflows."
+      ],
+      "features": [
+        "Corporate & export-facing digital presence",
+        "Live 170+ currency exchange & world clock tools",
+        "Integrated staff portal & automated brand emails"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "jprexports.com"
+        },
+        {
+          "value": "3+",
+          "label": "Brands supported: Kalimark, Kingdom Plastics, Go Laban"
+        }
+      ],
+      "link": "https://jprexports.com",
+      "linkLabel": "jprexports.com",
+      "palette": {
+        "from": "#1a1403",
+        "via": "#7a5a06",
+        "to": "#0a0904",
+        "accent": "#ffc83d"
+      },
+      "motif": "browser"
+    },
+    {
+      "id": "distribution-tracker",
+      "category": "software",
+      "cover": "",
+      "images": [],
+      "title": "Distribution Tracker",
+      "year": "2026",
+      "genre": "Software • Logistics & Van-Sales • JPR Exports",
+      "logline": "A field-ready PWA built for JPR Exports to track van-sales stock, daily distribution reports, damages, samples and profit margins.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PWA",
+        "Google Apps Script"
+      ],
+      "build": [
+        "Built Distribution Tracker for JPR Exports to reconcile cases ordered, received, sold, damaged, sampled and in stock across beverage and FMCG SKUs.",
+        "Implemented daily distribution reports, credit tracking, staff attendance and instant CSV/PDF profit & loss summaries backed by Google Sheets."
+      ],
+      "features": [
+        "Real-time stock & profit-per-product analytics",
+        "Daily van-sales cash bundle, account & credit tracking",
+        "Damaged/sample stock logging & attendance tracker"
+      ],
+      "metrics": [
+        {
+          "value": "PWA",
+          "label": "Offline-ready field distribution app"
+        },
+        {
+          "value": "JPR",
+          "label": "Built for JPR Exports distribution"
+        }
+      ],
+      "palette": {
+        "from": "#061124",
+        "via": "#1b3a78",
+        "to": "#06080f",
+        "accent": "#6aa3ff"
+      },
+      "motif": "invoice"
+    },
+    {
+      "id": "nanofly-infotech",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "NanoFly Infotech",
+      "year": "2024",
+      "genre": "Technology • Leadership • Web",
+      "logline": "The company I founded and lead — NanoFly InfoTech helps businesses grow with honest digital marketing and software. I built its official website and run it as Founder & Managing Director.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SEO",
+        "Cloudflare Pages"
+      ],
+      "build": [
+        "Founded NanoFly InfoTech and lead it as Managing Director — strategy, business development, project execution and client engagement.",
+        "Built the company’s official website, service pages, transparent rupee pricing plans, client showcase and interactive calculators.",
+        "Coordinate teams and interns while shipping Nano Wealth, NanoFly Accounts and client digital growth campaigns."
+      ],
+      "features": [
+        "Official company website & service pages",
+        "Transparent monthly social, SEO & web plans",
+        "Founder & Managing Director — team & intern leadership"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "nanoflyinfotech.com"
+        },
+        {
+          "value": "MD",
+          "label": "Founder & Managing Director"
+        }
+      ],
+      "link": "https://nanoflyinfotech.com",
+      "linkLabel": "nanoflyinfotech.com",
+      "caseStudy": {
+        "tag": "Agency Case Study · Paid Ads & Web",
+        "steps": [
+          {
+            "label": "01 · Objective",
+            "text": "Build an honest, transparent digital marketing and software agency in Madurai serving colleges, clinics, retail brands, and exporters with measurable ROI."
+          },
+          {
+            "label": "02 · Offers & Reporting",
+            "text": "Packaged structured monthly plans from ₹6,999 social management to ₹49,999 integrated Google Ads + Meta campaigns, complete with verified reach & click reporting."
+          },
+          {
+            "label": "03 · Client Delivery",
+            "text": "Executed paid ad campaigns, websites, reels, and branding across Sethu Institute, Vathilai Express, Dr. Lajiba, SPL College, Sure Trust, and Suakshitha Nursery."
+          },
+          {
+            "label": "04 · Outcome",
+            "text": "Delivered 4.95L+ multi-platform campaign views on flagship education campaigns while mentoring student interns and shipping SaaS products like Nano Wealth."
+          }
+        ]
+      },
+      "palette": {
+        "from": "#120822",
+        "via": "#3d1a6e",
+        "to": "#07060c",
+        "accent": "#b98bff"
+      },
+      "motif": "nodes"
+    },
+    {
+      "id": "nanofly-accounts",
+      "category": "software",
+      "cover": "",
+      "images": [],
+      "title": "NanoFly Accounts",
+      "year": "2026",
+      "genre": "Software • Agency Billing & Accounting • NanoFly",
+      "logline": "Internal agency billing, cash-flow and invoicing portal for NanoFly InfoTech — tracking hands-on money, ad wallets, team payouts and A4 PDF invoices.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PWA",
+        "Google Apps Script",
+        "Android APK"
+      ],
+      "build": [
+        "Built NanoFly Accounts to manage clients, organizations, projects, invoices, quotations, receipts and investor payouts in one portal.",
+        "Designed printable NanoFly-branded A4 invoices, quotations and client account statements with WhatsApp payment reminders and monthly profit charts."
+      ],
+      "features": [
+        "Hands-on money, billed vs collected & monthly profit charts",
+        "Branded A4 invoices, quotations, receipts & statements",
+        "Ad wallet tracking, designer task log & team payouts"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "nanoflyinfotech.com/accounts"
+        },
+        {
+          "value": "A4",
+          "label": "Branded PDF invoices & receipts"
+        }
+      ],
+      "link": "https://nanoflyinfotech.com/accounts/",
+      "linkLabel": "nanoflyinfotech.com/accounts",
+      "palette": {
+        "from": "#1a0e0a",
+        "via": "#8f3213",
+        "to": "#0a0707",
+        "accent": "#ff7648"
+      },
+      "motif": "invoice"
+    },
+    {
+      "id": "nanofly-designs",
+      "category": "design",
+      "cover": "",
+      "images": [],
+      "title": "NanoFly Design Works",
+      "year": "2024",
+      "genre": "Design • Branding • Creative",
+      "logline": "A curated showcase of brand identity boards, product packaging, event banners, award certificates and social campaign creatives crafted across NanoFly & JPR projects.",
+      "stack": [
+        "Brand Identity",
+        "Marketing Design",
+        "Packaging & Print",
+        "Social Campaigns"
+      ],
+      "build": [
+        "Designed brand identity systems (NanoFly InfoTech, NanoSpend, My Money, Splitmate), product packaging and launch posters.",
+        "Created high-converting social media, event and admission creatives for clients across education, healthcare, media and exports."
+      ],
+      "features": [
+        "Complete brand guideline boards & visiting cards",
+        "Product packaging, festival campaigns & event banners",
+        "18 curated high-resolution pieces in the gallery"
+      ],
+      "metrics": [
+        {
+          "value": "18+",
+          "label": "Curated brand, print & campaign works"
+        },
+        {
+          "value": "2024",
+          "label": "Founded NanoFly — still creating"
+        }
+      ],
+      "palette": {
+        "from": "#1c1003",
+        "via": "#6b3c06",
+        "to": "#0a0806",
+        "accent": "#ffb547"
+      },
+      "motif": "design"
+    },
+    {
+      "id": "kingdom-plastics",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "Kingdom Plastics Website & Catalogs",
+      "year": "2026",
+      "genre": "Manufacturing • Export • Web & Design",
+      "logline": "A company website, export catalog series and festival campaign creatives strengthening Kingdom Plastics’ global B2B presence.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Catalog Design",
+        "Brand Visuals"
+      ],
+      "build": [
+        "Designed and developed the official Kingdom Plastics website featuring searchable SKU filtering across chairs, tables, crates and houseware.",
+        "Designed multi-page product catalogs (Furniture, Baskets & Bins, Kitchen & Dining, Containers & Jars) and seasonal export campaigns through JPR Exports."
+      ],
+      "features": [
+        "Filterable B2B product catalog & export market enquiry flow",
+        "4 complete export-ready product catalog designs",
+        "Seasonal & B2B campaign posters"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "kingdomplastics.com"
+        },
+        {
+          "value": "4",
+          "label": "Full product catalogs designed"
+        }
+      ],
+      "link": "https://www.kingdomplastics.com",
+      "linkLabel": "kingdomplastics.com",
+      "palette": {
+        "from": "#1c1003",
+        "via": "#6b3c06",
+        "to": "#0a0806",
+        "accent": "#ff8a5c"
+      },
+      "motif": "factory"
+    },
+    {
+      "id": "spl-physiotherapy",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "SPL College of Physiotherapy",
+      "year": "2026",
+      "genre": "Education • Healthcare • Web",
+      "logline": "Official institutional website for Shree Ponnulingammal (SPL) College of Physiotherapy near Madurai, presenting its BPT programme and admissions.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Google Apps Script"
+      ],
+      "build": [
+        "Designed and developed the official multi-page website for SPL College of Physiotherapy (Home, About, Programme, Curriculum, Admissions, Contact).",
+        "Integrated real campus photography, NCAHP-aligned curriculum details and enquiry handling."
+      ],
+      "features": [
+        "Multi-page institution website & BPT curriculum",
+        "Admissions 2026–27 & enquiry integration",
+        "Real campus & clinical lab photography"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "splcollegeofphysiotherapy.com"
+        },
+        {
+          "value": "EDU",
+          "label": "Education & healthcare sector"
+        }
+      ],
+      "link": "https://splcollegeofphysiotherapy.com",
+      "linkLabel": "splcollegeofphysiotherapy.com",
+      "palette": {
+        "from": "#03150f",
+        "via": "#0d5a40",
+        "to": "#050a08",
+        "accent": "#46e3a8"
+      },
+      "motif": "pulse"
+    },
+    {
+      "id": "sure-trust",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "SURETRUST NGO",
+      "year": "2026",
+      "genre": "Charitable Trust • NGO • Web",
+      "logline": "Official website for SURETRUST in Srivilliputhur — highlighting rural empowerment, agriculture development and community livelihood programmes.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "build": [
+        "Designed and developed the official website for SURETRUST (Social Upliftment of Rural Downtrodden People's Empowerment).",
+        "Presented rural livelihood programmes, vision & mission, donation details and community initiatives clearly."
+      ],
+      "features": [
+        "Charitable trust showcase & programme overview",
+        "Donation & supporter contact flow",
+        "Responsive multi-section layout"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "suretrustsvpr.com"
+        },
+        {
+          "value": "NGO",
+          "label": "Rural empowerment sector"
+        }
+      ],
+      "link": "https://suretrustsvpr.com",
+      "linkLabel": "suretrustsvpr.com",
+      "github": "https://github.com/Musthaq-ahamed/sure-trust",
+      "palette": {
+        "from": "#061910",
+        "via": "#165e33",
+        "to": "#050a07",
+        "accent": "#5ce38f"
+      },
+      "motif": "globe"
+    },
+    {
+      "id": "deivarani-trust",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "Deivarani Charitable Trust",
+      "year": "2025",
+      "genre": "Charitable Trust • Healthcare • Web",
+      "logline": "Official website for Deivarani Educational and Healthcare Charitable Trust in Madurai, spotlighting neurodevelopmental and geriatric care.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "build": [
+        "Designed and developed the official web presence for Deivarani Educational and Healthcare Charitable Trust.",
+        "Highlighted neurodevelopmental care, geriatric support and educational initiatives alongside trust contact & payment information."
+      ],
+      "features": [
+        "Healthcare & educational trust portal",
+        "Programme & initiative cards",
+        "Accessible responsive layout"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "deivaranitrust.org"
+        },
+        {
+          "value": "NGO",
+          "label": "Healthcare & education trust"
+        }
+      ],
+      "link": "https://deivaranitrust.org",
+      "linkLabel": "deivaranitrust.org",
+      "github": "https://github.com/Musthaq-ahamed/deivarani-trust",
+      "palette": {
+        "from": "#1c0e06",
+        "via": "#874010",
+        "to": "#0a0705",
+        "accent": "#ff9e5e"
+      },
+      "motif": "pulse"
+    },
+    {
+      "id": "suakshitha-nursery",
+      "category": "web",
+      "cover": "",
+      "images": [],
+      "title": "Suakshitha Nursery",
+      "year": "2026",
+      "genre": "Landscaping • Nursery • Web",
+      "logline": "Official business website for Suakshitha Nursery in Srivilliputhur — showcasing landscaping, garden services and quote requests.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "build": [
+        "Designed and developed the official business website for Suakshitha Nursery.",
+        "Structured landscaping services, transparent service highlights and quote inquiry paths for local customers."
+      ],
+      "features": [
+        "Nursery & landscaping services showcase",
+        "Project highlights & quote CTA",
+        "Clean mobile-first navigation"
+      ],
+      "metrics": [
+        {
+          "value": "LIVE",
+          "label": "suakshithanursery.com"
+        },
+        {
+          "value": "BIZ",
+          "label": "Landscaping & nursery sector"
+        }
+      ],
+      "link": "https://suakshithanursery.com",
+      "linkLabel": "suakshithanursery.com",
+      "github": "https://github.com/Musthaq-ahamed/Suakshitha-Nursery",
+      "palette": {
+        "from": "#071a0e",
+        "via": "#1e6e36",
+        "to": "#050b07",
+        "accent": "#6de892"
+      },
+      "motif": "browser"
+    },
+    {
       "id": "kalimark-job-portal",
+      "category": "software",
       "cover": "",
       "images": [],
       "title": "Kalimark Job Portal",
@@ -194,11 +1050,11 @@ window.PORTFOLIO = {
       "metrics": [
         {
           "value": "2026",
-          "label": "built at JPR Exports"
+          "label": "Built at JPR Exports"
         },
         {
           "value": "1",
-          "label": "portal shipped for Kalimark"
+          "label": "Portal shipped for Kalimark"
         }
       ],
       "palette": {
@@ -208,386 +1064,10 @@ window.PORTFOLIO = {
         "accent": "#46e3a8"
       },
       "motif": "nodes"
-    },
-    {
-      "id": "kalimark-website",
-      "cover": "",
-      "images": [],
-      "title": "Kalimark Website",
-      "year": "2026",
-      "genre": "Export Brand • Web • Kalimark",
-      "logline": "The Kalimark brand website — part of the digital presence built around the Kalimark Exports project.",
-      "stack": [
-        "Web Design",
-        "Web Development",
-        "Kalimark",
-        "JPR Exports"
-      ],
-      "build": [
-        "Developed the Kalimark website as part of the Kalimark Exports project at JPR Exports.",
-        "Worked alongside the marketing and creative assets that supported the brand’s presence in the Malaysia market."
-      ],
-      "features": [
-        "Brand website for Kalimark",
-        "Aligned with campaign creative",
-        "Supports Malaysia-market activities"
-      ],
-      "metrics": [
-        {
-          "value": "2026",
-          "label": "built at JPR Exports"
-        },
-        {
-          "value": "✈",
-          "label": "part of the Malaysia-trip project"
-        }
-      ],
-      "palette": {
-        "from": "#04121f",
-        "via": "#0f4c6e",
-        "to": "#05080d",
-        "accent": "#7ee0ff"
-      },
-      "motif": "browser"
-    },
-    {
-      "id": "biller-bro",
-      "cover": "",
-      "images": [],
-      "title": "Biller Bro",
-      "year": "2026",
-      "genre": "Software • Billing & Inventory • Business Tools",
-      "logline": "Billing and inventory management software built for a JPR Exports brand, live in production at jprexports.com/billerbro.",
-      "stack": [
-        "Billing Software",
-        "Inventory Management",
-        "Web App",
-        "JPR Exports"
-      ],
-      "build": [
-        "Built Biller Bro, a billing and inventory management product for a JPR Exports brand, and shipped it live at jprexports.com/billerbro.",
-        "Part of the same engagement that includes the JPR Exports corporate website and automated email systems for brand communication."
-      ],
-      "features": [
-        "Billing and inventory management for day-to-day business use",
-        "Live in production on the JPR Exports domain",
-        "Designed and developed in-house"
-      ],
-      "metrics": [
-        {
-          "value": "LIVE",
-          "label": "jprexports.com/billerbro"
-        },
-        {
-          "value": "1",
-          "label": "product shipped for JPR Exports"
-        }
-      ],
-      "link": "https://jprexports.com/billerbro",
-      "linkLabel": "jprexports.com/billerbro",
-      "palette": {
-        "from": "#1a0d02",
-        "via": "#8a4a07",
-        "to": "#0a0806",
-        "accent": "#ffb547"
-      },
-      "motif": "invoice"
-    },
-    {
-      "id": "go-laban",
-      "cover": "",
-      "images": [],
-      "title": "Go Laban Website",
-      "year": "2026",
-      "genre": "Brand • Web • JPR Exports",
-      "logline": "The Go Laban website, designed and developed for JPR Exports.",
-      "stack": [
-        "Web Design",
-        "Web Development",
-        "JPR Exports"
-      ],
-      "build": [
-        "Designed and developed the Go Laban website for JPR Exports.",
-        "Part of a run of brand and business websites delivered alongside Biller Bro, Kalimark and Kingdom Plastics."
-      ],
-      "features": [
-        "Brand website for JPR Exports",
-        "Responsive, conversion-minded layout",
-        "Delivered in-house"
-      ],
-      "metrics": [
-        {
-          "value": "2026",
-          "label": "built at JPR Exports"
-        },
-        {
-          "value": "1",
-          "label": "brand website shipped"
-        }
-      ],
-      "palette": {
-        "from": "#120822",
-        "via": "#3d1a6e",
-        "to": "#07060c",
-        "accent": "#b98bff"
-      },
-      "motif": "browser"
-    },
-    {
-      "id": "go-laban-inventory",
-      "cover": "",
-      "images": [],
-      "title": "Go Laban Inventory Management",
-      "year": "2026",
-      "genre": "Software • Inventory • Business Tools",
-      "logline": "Inventory management software built separately for the Go Laban brand, alongside its website.",
-      "stack": [
-        "Inventory Management",
-        "Web App",
-        "Go Laban",
-        "JPR Exports"
-      ],
-      "build": [
-        "Built an inventory management system for the Go Laban brand as its own product, separate from the Go Laban website.",
-        "Delivered at JPR Exports alongside Biller Bro, the same kind of tool built for a different brand."
-      ],
-      "features": [
-        "Inventory management for the Go Laban brand",
-        "Built separately from the brand website",
-        "Designed and developed in-house"
-      ],
-      "metrics": [
-        {
-          "value": "2026",
-          "label": "built at JPR Exports"
-        },
-        {
-          "value": "1",
-          "label": "inventory system shipped for Go Laban"
-        }
-      ],
-      "palette": {
-        "from": "#1c0f06",
-        "via": "#6b2f0a",
-        "to": "#0a0706",
-        "accent": "#ff8a5c"
-      },
-      "motif": "invoice"
-    },
-    {
-      "id": "jpr-exports",
-      "cover": "",
-      "images": [],
-      "title": "JPR Exports Website",
-      "year": "2026",
-      "genre": "Corporate • Export • Web",
-      "logline": "The corporate, export-facing website that anchors JPR Exports’ digital presence.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Bootstrap"
-      ],
-      "build": [
-        "Designed and developed the business website supporting JPR Exports’ corporate and export-facing digital presence.",
-        "Created automated email systems for brand communication alongside the website."
-      ],
-      "features": [
-        "Corporate & export-facing presence",
-        "High-converting page design",
-        "Automated brand emails"
-      ],
-      "metrics": [
-        {
-          "value": "LIVE",
-          "label": "jprexports.com"
-        },
-        {
-          "value": "3+",
-          "label": "brands supported: Kalimark, Kingdom Plastics, Torino"
-        }
-      ],
-      "link": "https://jprexports.com",
-      "linkLabel": "jprexports.com",
-      "palette": {
-        "from": "#1a1403",
-        "via": "#7a5a06",
-        "to": "#0a0904",
-        "accent": "#ffc83d"
-      },
-      "motif": "browser"
-    },
-    {
-      "id": "nanofly-infotech",
-      "cover": "",
-      "images": [],
-      "title": "NanoFly Infotech",
-      "year": "2024",
-      "genre": "Technology • Leadership • Web",
-      "logline": "The company I founded and lead — NanoFly InfoTech helps businesses grow with honest digital marketing and gives students hands-on experience. I built its official website and run it as Founder & Managing Director.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Bootstrap"
-      ],
-      "build": [
-        "Founded NanoFly InfoTech and lead it as Managing Director — strategy, business development, project execution and client engagement.",
-        "Built the company’s official website as its web developer.",
-        "Coordinate teams and interns and drive client-focused digital initiatives across marketing and technology projects."
-      ],
-      "features": [
-        "Official company website",
-        "Founder & Managing Director",
-        "Team and intern leadership",
-        "Business development & client engagement"
-      ],
-      "metrics": [
-        {
-          "value": "LIVE",
-          "label": "nanoflyinfotech.com"
-        },
-        {
-          "value": "MD",
-          "label": "Founder & Managing Director"
-        }
-      ],
-      "link": "https://nanoflyinfotech.com",
-      "linkLabel": "nanoflyinfotech.com",
-      "palette": {
-        "from": "#120822",
-        "via": "#3d1a6e",
-        "to": "#07060c",
-        "accent": "#b98bff"
-      },
-      "motif": "nodes"
-    },
-    {
-      "id": "nanofly-designs",
-      "cover": "",
-      "images": [],
-      "title": "NanoFly Design Works",
-      "year": "2024",
-      "genre": "Design • Branding • Creative",
-      "logline": "A gallery of the many designs created across projects completed at NanoFly Infotech.",
-      "stack": [
-        "Graphic Design",
-        "Marketing Design",
-        "Brand Visuals"
-      ],
-      "build": [
-        "Designed a wide variety of creative items across the many projects completed at NanoFly Infotech.",
-        "Browse the gallery to see the work."
-      ],
-      "features": [
-        "Wide variety of designed items",
-        "Delivered across many NanoFly projects",
-        "Full gallery in this popup"
-      ],
-      "metrics": [
-        {
-          "value": "Many",
-          "label": "projects completed at NanoFly"
-        },
-        {
-          "value": "2024",
-          "label": "joined — still creating"
-        }
-      ],
-      "palette": {
-        "from": "#1c1003",
-        "via": "#6b3c06",
-        "to": "#0a0806",
-        "accent": "#ffb547"
-      },
-      "motif": "design"
-    },
-    {
-      "id": "spl-physiotherapy",
-      "cover": "",
-      "images": [],
-      "title": "SPL College of Physiotherapy",
-      "year": "2026",
-      "genre": "Education • Healthcare • Web",
-      "logline": "A college website for SPL College of Physiotherapy, built to present the institution online.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Bootstrap"
-      ],
-      "build": [
-        "Designed and developed the official website for SPL College of Physiotherapy.",
-        "Part of a run of official sites for businesses and institutions across sectors."
-      ],
-      "features": [
-        "Institution website",
-        "Responsive layout",
-        "Clean, trustworthy presentation"
-      ],
-      "metrics": [
-        {
-          "value": "LIVE",
-          "label": "splcollegeofphysiotheraphy.com"
-        },
-        {
-          "value": "EDU",
-          "label": "education & healthcare sector"
-        }
-      ],
-      "link": "https://splcollegeofphysiotheraphy.com",
-      "linkLabel": "splcollegeofphysiotheraphy.com",
-      "palette": {
-        "from": "#03150f",
-        "via": "#0d5a40",
-        "to": "#050a08",
-        "accent": "#46e3a8"
-      },
-      "motif": "pulse"
-    },
-    {
-      "id": "kingdom-plastics",
-      "cover": "",
-      "images": [],
-      "title": "Kingdom Plastics Website",
-      "year": "2026",
-      "genre": "Manufacturing • Brand • Web",
-      "logline": "A company website that establishes and strengthens Kingdom Plastics’ digital presence.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Bootstrap"
-      ],
-      "build": [
-        "Designed and developed the company website for Kingdom Plastics.",
-        "Partnered with the brand through JPR Exports to strengthen its digital and visual presence."
-      ],
-      "features": [
-        "Company website",
-        "Brand-led visual design",
-        "Built for a manufacturing audience"
-      ],
-      "metrics": [
-        {
-          "value": "1",
-          "label": "brand website shipped"
-        },
-        {
-          "value": "JPR",
-          "label": "delivered through JPR Exports"
-        }
-      ],
-      "palette": {
-        "from": "#1c1003",
-        "via": "#6b3c06",
-        "to": "#0a0806",
-        "accent": "#ff8a5c"
-      },
-      "motif": "factory"
     },
     {
       "id": "medtrack",
+      "category": "web",
       "cover": "",
       "images": [],
       "title": "MedTrack",
@@ -613,7 +1093,7 @@ window.PORTFOLIO = {
       "metrics": [
         {
           "value": "2",
-          "label": "sides connected: patients & providers"
+          "label": "Sides connected: patients & providers"
         }
       ],
       "palette": {
@@ -644,7 +1124,8 @@ window.PORTFOLIO = {
       "detail": "Runner-up in the 2024 short film contest, awarded by the Tamil Nadu Minister of Higher Education.",
       "photos": [
         "assets/achievements/short-film/01-minister-certificate.jpg",
-        "assets/achievements/short-film/02-minister-certificate.jpg"
+        "assets/achievements/short-film/02-minister-certificate.jpg",
+        "assets/achievements/short-film/03-trophy-with-faculty.jpg"
       ]
     },
     {
@@ -655,8 +1136,7 @@ window.PORTFOLIO = {
       "detail": "Received the Unwavering Supporter recognition for the project NanoFly InfoTech delivered for the college.",
       "photos": [
         "assets/achievements/unwavering-supporter/01-college-day-award.jpg",
-        "assets/achievements/unwavering-supporter/02-trophy-with-faculty.jpg",
-        "assets/achievements/unwavering-supporter/03-nanofly-sethu-collaboration.jpg"
+        "assets/achievements/unwavering-supporter/02-nanofly-sethu-collaboration.jpg"
       ]
     },
     {
@@ -1273,14 +1753,23 @@ window.PORTFOLIO = {
   ],
   "skillEvidence": {
     "Performance Marketing": [
+      "Sethu Paid Ads Case Study — 4,95,193 views & 18,157 clicks",
       "JPR Exports — Marketing Designer",
       "Kalimark Exports"
     ],
     "SEO": [
-      "NanoFly Infotech — Founder & Senior Digital Marketer"
+      "NanoFly Infotech — Founder & Senior Digital Marketer",
+      "Nano Wealth — 15+ organic calculators"
+    ],
+    "SEM": [
+      "Sethu Paid Ads Case Study — 1,11,554 Google Ads impressions & 12,341 clicks"
     ],
     "Social Media Marketing": [
+      "Sethu Paid Ads Case Study — 2.20L Instagram & 1.69L Facebook views",
       "X4plore internship"
+    ],
+    "Analytics": [
+      "Sethu Merit Scholarship Test Google & Meta performance reports"
     ],
     "Content Marketing": [
       "X4plore — marketing content & tutorials"
@@ -1294,15 +1783,17 @@ window.PORTFOLIO = {
       "Short film contest runner-up"
     ],
     "Poster & Campaign Creative": [
+      "Sethu Merit Scholarship Test & Admissions Flyers",
       "Aim Storm",
-      "JPR Exports campaigns"
+      "JPR Exports & Dr. Lajiba campaigns"
     ],
     "Brand Visuals": [
       "Kalimark",
       "Kingdom Plastics",
-      "Torino"
+      "Go Laban"
     ],
     "HTML": [
+      "Nano Wealth",
       "Biller Bro",
       "JPR Exports Website",
       "NanoFly Infotech",
@@ -1310,13 +1801,16 @@ window.PORTFOLIO = {
       "Prodigy internship"
     ],
     "CSS": [
+      "Nano Wealth",
       "JPR Exports Website",
       "NanoFly Infotech",
       "SPL College of Physiotherapy"
     ],
     "JavaScript": [
-      "JPR Exports Website",
-      "NanoFly Infotech",
+      "Nano Wealth",
+      "Biller Bro",
+      "Go Laban Inventory",
+      "NanoFly Accounts",
       "MedTrack"
     ],
     "Bootstrap": [
@@ -1391,6 +1885,23 @@ window.PORTFOLIO = {
             "via": "#7a5a06",
             "to": "#0a0904",
             "accent": "#ffc83d"
+          }
+        },
+        {
+          "code": "S04 E04",
+          "title": "The Paid Ads Case Study",
+          "description": "Ran multi-channel Google Search & Display + Meta paid campaigns for Sethu Merit Scholarship Test & Admissions — delivering 4,95,193 views and 18,157+ clicks.",
+          "tags": [
+            "Google Ads",
+            "Meta Ads",
+            "4.95L+ Reach"
+          ],
+          "runtime": "Mar – Apr 2025+",
+          "palette": {
+            "from": "#1b0d14",
+            "via": "#a83a14",
+            "to": "#090608",
+            "accent": "#ed5b2d"
           }
         }
       ]
@@ -1518,11 +2029,11 @@ window.PORTFOLIO = {
       "episodes": [
         {
           "code": "S04 E01",
-          "title": "The Founder",
-          "description": "Founder & Managing Director of NanoFly InfoTech — vision, strategy, business development, client engagement and leading a team of interns and professionals.",
+          "title": "The Founder & Product Builder",
+          "description": "Founder & Managing Director of NanoFly InfoTech — leading client campaigns and shipping Nano Wealth (Web, Android & Windows) and NanoFly Accounts.",
           "tags": [
             "Founder",
-            "Leadership",
+            "Nano Wealth",
             "Business Development"
           ],
           "runtime": "Aug 2024 – Present",
@@ -1552,7 +2063,7 @@ window.PORTFOLIO = {
         {
           "code": "S04 E03",
           "title": "The Marketing Designer",
-          "description": "Marketing Designer at JPR Exports — Biller Bro, the JPR Exports website, Kingdom Plastics, Torino and Kalimark.",
+          "description": "Marketing Designer at JPR Exports — Biller Bro, the JPR Exports website, Kingdom Plastics, Go Laban and Kalimark.",
           "tags": [
             "Marketing Design",
             "Websites",
@@ -1564,6 +2075,23 @@ window.PORTFOLIO = {
             "via": "#7a5a06",
             "to": "#0a0904",
             "accent": "#ffc83d"
+          }
+        },
+        {
+          "code": "S04 E04",
+          "title": "The Paid Ads Case Study",
+          "description": "Ran multi-channel Google Search & Display + Meta paid campaigns for Sethu Merit Scholarship Test & Admissions — delivering 4,95,193 views and 18,157+ clicks.",
+          "tags": [
+            "Google Ads",
+            "Meta Ads",
+            "4.95L+ Reach"
+          ],
+          "runtime": "Mar – Apr 2025+",
+          "palette": {
+            "from": "#1b0d14",
+            "via": "#a83a14",
+            "to": "#090608",
+            "accent": "#ed5b2d"
           }
         }
       ]
@@ -1651,6 +2179,28 @@ window.PORTFOLIO = {
       }
     },
     {
+      "label": "Fintech product",
+      "title": "Nano Wealth",
+      "detail": "Personal finance app • Web, Android & Windows",
+      "palette": {
+        "from": "#1b0d14",
+        "via": "#a83a14",
+        "to": "#090608",
+        "accent": "#ed5b2d"
+      }
+    },
+    {
+      "label": "Paid ads case study",
+      "title": "4,95,193 Views",
+      "detail": "Google & Meta Ads • 18,157+ Clicks",
+      "palette": {
+        "from": "#1a1403",
+        "via": "#7a5a06",
+        "to": "#0a0904",
+        "accent": "#ffc83d"
+      }
+    },
+    {
       "label": "Live product",
       "title": "Biller Bro",
       "detail": "Billing software • jprexports.com/billerbro",
@@ -1684,14 +2234,14 @@ window.PORTFOLIO = {
       }
     },
     {
-      "label": "Academic high",
-      "title": "95.6%",
-      "detail": "10th — Apoorva School of Excellence",
+      "label": "Franchise suite",
+      "title": "Go Laban Portal",
+      "detail": "POS & inventory • golaban.com/golaban-portal",
       "palette": {
-        "from": "#1c1003",
-        "via": "#6b3c06",
-        "to": "#0a0806",
-        "accent": "#ffb547"
+        "from": "#1c0f06",
+        "via": "#6b2f0a",
+        "to": "#0a0706",
+        "accent": "#ff8a5c"
       }
     },
     {
@@ -1706,17 +2256,6 @@ window.PORTFOLIO = {
       }
     },
     {
-      "label": "Research",
-      "title": "RIITC’24",
-      "detail": "Paper presented • April 2024",
-      "palette": {
-        "from": "#04121f",
-        "via": "#0f4c6e",
-        "to": "#05080d",
-        "accent": "#4cc9ff"
-      }
-    },
-    {
       "label": "Graduate",
       "title": "B.Tech · 8.1",
       "detail": "Sethu Institute of Technology",
@@ -1725,17 +2264,6 @@ window.PORTFOLIO = {
         "via": "#3d1a6e",
         "to": "#07060c",
         "accent": "#b98bff"
-      }
-    },
-    {
-      "label": "Web stack",
-      "title": "HTML · CSS · JS",
-      "detail": "Bootstrap • PHP • MySQL",
-      "palette": {
-        "from": "#03150f",
-        "via": "#0d5a40",
-        "to": "#050a08",
-        "accent": "#46e3a8"
       }
     }
   ],
@@ -1750,7 +2278,7 @@ window.PORTFOLIO = {
       "chips": [
         "Kalimark",
         "Kingdom Plastics",
-        "Torino"
+        "Go Laban"
       ]
     },
     {
@@ -1776,9 +2304,10 @@ window.PORTFOLIO = {
       "kicker": "Projects",
       "title": "Live productions",
       "lines": [
+        "Nano Wealth — nanoflyinfotech.com/nanowealth",
         "Biller Bro — jprexports.com/billerbro",
-        "NanoFly Infotech — nanoflyinfotech.com",
-        "SPL College of Physiotherapy — splcollegeofphysiotheraphy.com"
+        "Go Laban Portal — golaban.com/golaban-portal",
+        "SPL College — splcollegeofphysiotherapy.com"
       ]
     },
     {
@@ -1893,7 +2422,7 @@ window.PORTFOLIO = {
     "journey": {
       "nav": "Journey",
       "card": "My Journey",
-      "meta": "5 Seasons • 14 Episodes",
+      "meta": "5 Seasons • 15 Episodes",
       "palette": {
         "from": "#1c1003",
         "via": "#6b3c06",
@@ -1904,7 +2433,7 @@ window.PORTFOLIO = {
     "originals": {
       "nav": "Originals",
       "card": "My Projects",
-      "meta": "12 Originals • Live sites",
+      "meta": "19 Originals • Apps, web & ads",
       "palette": {
         "from": "#1a1403",
         "via": "#7a5a06",

@@ -34,7 +34,7 @@
   const sectionMeta = {
     about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & roles', palette: D.sectionMeta.about.palette },
     journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: D.sectionMeta.journey.palette },
-    originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals • Live sites`, palette: D.sectionMeta.originals.palette },
+    originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals • Live apps & sites`, palette: D.sectionMeta.originals.palette },
     picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 from the resume', palette: D.sectionMeta.picks.palette },
     skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: D.sectionMeta.skills.palette },
     moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments • ${certCount} Certifications`, palette: D.sectionMeta.moments.palette },
@@ -42,7 +42,7 @@
   };
 
   /* ---------- state ---------- */
-  const state = { stage: 'opening', profileId: 'musthaq', cleanups: [], overlays: [], season: seasons.length - 2, skillCat: 0, certCat: 'all', certAll: false, resumeOpen: false };
+  const state = { stage: 'opening', profileId: 'musthaq', cleanups: [], origCleanups: [], overlays: [], season: seasons.length - 2, skillCat: 0, origCat: 'all', origView: 'rail', certCat: 'all', certAll: false, resumeOpen: false };
   let uid = 0;
 
   /* ======================================================================
@@ -181,9 +181,15 @@
      ====================================================================== */
   const order = () => viewerProfiles.find((p) => p.id === state.profileId).order;
 
+  function disposeOriginals() {
+    state.origCleanups.forEach((fn) => { try { fn(); } catch { /* noop */ } });
+    state.origCleanups = [];
+  }
+
   function renderSite() {
     state.cleanups.forEach((fn) => { try { fn(); } catch { /* noop */ } });
     state.cleanups = [];
+    disposeOriginals();
     renderNav();
     renderHero();
     renderContinue();
@@ -237,9 +243,10 @@
   function renderHero() {
     const meta = ['JPR Exports', 'Founder · NanoFly InfoTech', `${projects.length} Originals`, '✈ Malaysia'];
     const chips = [
-      { t: `${education[0].score} · B.Tech IT`, s: 'Sethu Institute', pos: 'left:2%;top:30%', depth: 1 },
+      { t: `${education[0].score} · B.Tech IT`, s: 'Sethu Institute', pos: 'left:2%;top:20%', depth: 1 },
       { t: '✈ Malaysia Business Trip', s: 'JPR Exports reward', pos: 'right:0;top:18%', depth: -1 },
-      { t: 'Biller Bro · Live', s: 'jprexports.com/billerbro', pos: 'right:4%;bottom:24%', depth: 0.6 },
+      { t: 'Nano Wealth · Live', s: 'nanoflyinfotech.com/nanowealth', pos: 'left:2%;bottom:26%', depth: 0.7 },
+      { t: 'Biller Bro · Live', s: 'jprexports.com/billerbro', pos: 'right:4%;bottom:22%', depth: 0.6 },
     ];
     $('#top').innerHTML = `
       <div class="hero-glow" aria-hidden="true"></div>
@@ -348,11 +355,21 @@
   }
 
   /* originals */
+  const ORIG_CATS = [
+    { id: 'all', title: 'All' },
+    { id: 'ads', title: 'Ads & Case Studies' },
+    { id: 'software', title: 'Software & Apps' },
+    { id: 'web', title: 'Websites' },
+    { id: 'design', title: 'Brand & Design' },
+  ];
+  const matchOrigCat = (p, id) => (id === 'all' ? true : id === 'ads' ? (p.category === 'ads' || Boolean(p.caseStudy)) : p.category === id);
+  const filteredProjects = () => projects.filter((p) => matchOrigCat(p, state.origCat));
   const pinnedMode = () => desktopMQ.matches && !reduced();
   function projectCard(p) {
+    const count = p.images ? p.images.length : 0;
     return `<article class="pcard reveal-x"><div data-tilt="5"><div class="pcard-box" role="button" tabindex="0" data-cursor="view" data-act="open-project" data-id="${p.id}" aria-label="Open ${esc(p.title)}">
       ${projectArt(p)}
-      <div class="pcard-top"><span>PROJECT</span></div><span class="pcard-year">${esc(p.year)}</span>
+      <div class="pcard-top"><span>PROJECT</span>${p.caseStudy ? '<span class="pcard-cs">Case Study</span>' : ''}${count ? `<span class="pcard-count">${count} ${count === 1 ? 'photo' : 'photos'}</span>` : ''}</div><span class="pcard-year">${esc(p.year)}</span>
       <div class="pcard-bot"><p class="g">${esc(p.genre)}</p><h3>${esc(p.title)}</h3><p class="l">${esc(p.logline)}</p>
         <div class="stack">${p.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
         <div class="pcard-actions"><span class="btn sm">▶ View Project</span>
@@ -360,15 +377,43 @@
           ${p.github ? `<a class="btn sm ghost" href="${esc(p.github)}" target="_blank" rel="noreferrer" data-cursor="link" data-stop>GitHub ↗</a>` : ''}</div></div>
     </div></div></article>`;
   }
-  const origIntro = () => `<div class="orig-intro"><p class="kicker">${projects.length} Originals · Live work</p><h2>ORIGINALS</h2>
-    <p class="d">Billing software, export-brand websites and a healthcare platform — built for real businesses and live on the web. Open any title for the full story.</p><p class="s">SCROLL TO BROWSE →</p></div>`;
+  function origTools() {
+    const count = (id) => projects.filter((p) => matchOrigCat(p, id)).length;
+    const isGrid = state.origView === 'grid';
+    return `<div class="orig-tools gutter">
+      <div class="orig-filters" role="group" aria-label="Filter projects">${ORIG_CATS.map((c) => `<button type="button" class="chip${state.origCat === c.id ? ' on' : ''}" data-act="orig-filter" data-cat="${c.id}" aria-pressed="${state.origCat === c.id}">${esc(c.title)} <small>${count(c.id)}</small></button>`).join('')}</div>
+      <button type="button" class="btn sm ghost orig-view-btn" data-act="orig-view" aria-pressed="${isGrid}">${isGrid ? '◫ Filmstrip' : '⊞ Grid View'}</button>
+    </div>`;
+  }
+  const origIntro = () => {
+    const list = filteredProjects();
+    return `<div class="orig-intro"><p class="kicker">${list.length} ${list.length === 1 ? 'Original' : 'Originals'} · Live work</p><h2>ORIGINALS</h2>
+      <p class="d">Nano Wealth personal finance, verified Google &amp; Meta paid ad campaigns, Biller Bro billing software, Go Laban POS &amp; export websites — open any card for full metrics, case studies &amp; captures.</p>${state.origView === 'rail' && pinnedMode() ? '<p class="s">SCROLL TO BROWSE →</p>' : ''}</div>`;
+  };
   const origOutro = () => `<a class="outro-card" href="${esc(profile.links.github)}" target="_blank" rel="noreferrer" data-cursor="link"><span class="ar">↗</span><b>More on GitHub</b><small>${esc(profile.links.github.replace('https://', ''))}</small></a>`;
   function sceneOriginals() {
+    const list = filteredProjects();
+    if (state.origView === 'grid') {
+      return `<div class="orig-grid-wrap"><div class="orig-grid-head gutter">${origIntro()}</div>${origTools()}
+        <div class="orig-grid gutter">${list.map(projectCard).join('')}${origOutro()}</div></div>`;
+    }
     if (pinnedMode()) {
-      return `<div class="orig-pin" id="origPin"><div class="orig-sticky"><div class="orig-track gutter" id="origTrack" data-cursor="drag">${origIntro()}${projects.map(projectCard).join('')}${origOutro()}</div>
+      return `<div class="orig-pin" id="origPin"><div class="orig-sticky">${origTools()}<div class="orig-track gutter" id="origTrack" data-cursor="drag">${origIntro()}${list.map(projectCard).join('')}${origOutro()}</div>
         <div class="orig-bar gutter"><span>ORIGINALS</span><div><i id="origBar"></i></div></div></div></div>`;
     }
-    return `<div class="orig-rail"><div class="gutter">${origIntro()}</div><div class="has-rail"><div class="rail rail-inner gutter">${projects.map(projectCard).join('')}${origOutro()}</div></div></div>`;
+    return `<div class="orig-rail"><div class="gutter">${origIntro()}</div>${origTools()}<div class="has-rail"><div class="rail rail-inner gutter">${list.map(projectCard).join('')}${origOutro()}</div></div></div>`;
+  }
+  function rerenderOriginals() {
+    const sec = $('#originals');
+    if (!sec) return;
+    disposeOriginals();
+    sec.innerHTML = sceneOriginals();
+    $$('.reveal-x', sec).forEach((el) => el.classList.add('in'));
+    initRails(sec);
+    initOriginals();
+    bindTilt(sec);
+    const secTop = sec.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > secTop) window.scrollTo({ top: secTop, behavior: 'auto' });
   }
 
   /* top picks */
@@ -501,6 +546,7 @@
         <h4>Skills</h4><div class="sk">${skillCategories.map((c) => `<p><b>${esc(c.title)}: </b>${c.skills.map((s) => esc(s.name)).join(', ')}</p>`).join('')}</div>
         <h4>Achievements</h4><ul class="al">${achievements.map((a) => `<li><b>${esc(a.title)} — ${esc(a.org)}.</b> ${esc(a.detail)}</li>`).join('')}</ul>
         <h4>Certifications</h4><p class="cert-txt">${certCategories.map((cat) => `<b>${esc(cat.title)}:</b> ${certifications.filter((c) => c.category === cat.id && c.kind !== 'letter').map((c) => esc(c.name)).join('; ')}`).filter((s) => !/:<\/b> $/.test(s)).join('<br />')}</p>
+        <h4>Languages &amp; Additional</h4><div class="sk"><p><b>Languages: </b>${profile.languages.map(esc).join(' · ')}</p><p><b>Additional: </b>${esc(['Public Speaking', 'Team Collaboration', 'Leadership', 'Team Coordination'].join(' · '))}</p></div>
       </div></div></article>`;
   }
   function sceneStory() {
@@ -597,7 +643,7 @@
     ro.observe(track);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', measure);
-    state.cleanups.push(() => { ro.disconnect(); window.removeEventListener('scroll', update); window.removeEventListener('resize', measure); cancelAnimationFrame(raf); });
+    state.origCleanups.push(() => { ro.disconnect(); window.removeEventListener('scroll', update); window.removeEventListener('resize', measure); cancelAnimationFrame(raf); });
   }
 
   /* ======================================================================
@@ -812,6 +858,15 @@
     if (phase === 'reel') startReel(); else zoomTimer = setTimeout(startReel, 1700);
   }
 
+  function renderCaseStudy(cs) {
+    if (!cs) return '';
+    return `<section class="cs-sec" style="--i:3">
+      <div class="cs-head"><h3 class="modal-h">Case Study Breakdown</h3>${cs.tag ? `<span class="cs-tag">${esc(cs.tag)}</span>` : ''}</div>
+      <div class="cs-grid">${(cs.steps || []).map((s) => `<div class="cs-step"><small>${esc(s.label)}</small><p>${esc(s.text)}</p></div>`).join('')}</div>
+      ${cs.channels && cs.channels.length ? `<div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Channel / Campaign</th><th>Paid Reach / Impressions</th><th>Link Clicks / Result</th></tr></thead><tbody>${cs.channels.map((r) => `<tr><td>${esc(r.channel)}</td><td>${esc(r.reach)}</td><td>${esc(r.clicks)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    </section>`;
+  }
+
   /* --- project modal --- */
   function openProject(id) {
     const p = projects.find((x) => x.id === id);
@@ -833,18 +888,27 @@
       <div class="modal-scroll" data-act="close-project"><div class="modal-card" data-stop-close style="--acc:${p.palette.accent}">
         <div class="modal-bill">${projectArt(p)}<div class="grad"></div>
           <button type="button" class="modal-close" data-cursor="close" data-act="close-project" aria-label="Close project">✕</button>
-          <div class="modal-title"><p class="o">PROJECT</p><h2>${esc(p.title)}</h2></div></div>
+          <div class="modal-title"><p class="o">${p.caseStudy ? esc(p.caseStudy.tag || 'CASE STUDY') : 'PROJECT'}</p><h2>${esc(p.title)}</h2></div></div>
         <div class="modal-body">
           <div class="modal-meta" style="--i:0"><b>${esc(p.year)}</b><span class="dot"></span><span>${esc(p.genre)}</span></div>
           <p class="modal-logline" style="--i:1">${esc(p.logline)}</p>
           ${p.link || p.github ? `<div class="modal-links" style="--i:2">${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noreferrer" data-cursor="link">▶ Visit ${esc(p.linkLabel || 'Live Site')} ↗</a>` : ''}${p.github ? `<a class="btn ghost" href="${esc(p.github)}" target="_blank" rel="noreferrer" data-cursor="link">GitHub ↗</a>` : ''}</div>` : ''}
           ${p.images && p.images.length ? `<section class="gallery-sec" style="--i:3"><h3 class="modal-h">Gallery</h3><div class="gallery">${p.images.map((src, i) => `<button type="button" class="shot" data-act="lightbox" data-i="${i}" data-cursor="view" aria-label="View image ${i + 1} of ${esc(p.title)}"><img src="${esc(src)}" alt="${esc(p.title)} — image ${i + 1}" loading="lazy" /></button>`).join('')}</div></section>` : ''}
           <section class="metrics" style="--i:3"><h3 class="modal-h">Result / Impact</h3><div class="metrics-grid">${p.metrics.map((m, i) => `<div style="--i:${i}"><b ${i === 0 ? `style="color:${p.palette.accent}"` : ''}>${esc(m.value)}</b><small>${esc(m.label)}</small></div>`).join('')}</div></section>
+          ${renderCaseStudy(p.caseStudy)}
           <div class="modal-cols" style="--i:4"><section><h3 class="modal-h">What I Did</h3><ul class="build-list">${p.build.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></section>
             <div class="modal-side"><section><h3 class="modal-h">Tech Stack</h3><div class="pills lg">${p.stack.map((t) => `<span class="pill glass">${esc(t)}</span>`).join('')}</div></section>
               <section><h3 class="modal-h">Key Features</h3><ul class="feat-list">${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section></div></div>
           <section class="more" style="--i:5"><h3>More Originals</h3><div class="more-grid">${more.map((m) => `<button type="button" class="more-card" data-cursor="view" data-act="open-project" data-id="${m.id}">${projectArt(m)}<div class="t"><small>${esc(m.genre)}</small><b>${esc(m.title)}</b></div></button>`).join('')}</div></section>
         </div></div></div>`;
+    $$('.gallery .shot img', el).forEach((im) => {
+      const mark = () => {
+        if (!im.naturalWidth || !im.naturalHeight) return;
+        const ratio = im.naturalWidth / im.naturalHeight;
+        if (Math.abs(ratio - 4 / 3) > 0.08) im.closest('.shot')?.classList.add('portrait');
+      };
+      if (im.complete) mark(); else im.addEventListener('load', mark, { once: true });
+    });
     $('.modal-scroll', el).scrollTop = 0;
     $('.modal-close', el).focus({ preventScroll: true });
   }
@@ -878,6 +942,9 @@
     $('.lb-nav.l', el) && ($('.lb-nav.l', el).onclick = () => go(-1));
     $('.lb-nav.r', el) && ($('.lb-nav.r', el).onclick = () => go(1));
     el._keys = (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+    let sx = null;
+    el.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', (e) => { if (sx == null || n <= 1) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; }, { passive: true });
     overlays.appendChild(el);
     paint();
     pushOverlay('lightbox', close);
@@ -949,6 +1016,16 @@
         state.certCat = t.dataset.cat;
         $$('.cert-filters .chip').forEach((b) => { const on = b.dataset.cat === state.certCat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
         $('#certGrid').innerHTML = certGrid();
+        break;
+      }
+      case 'orig-filter': {
+        state.origCat = t.dataset.cat;
+        rerenderOriginals();
+        break;
+      }
+      case 'orig-view': {
+        state.origView = state.origView === 'grid' ? 'rail' : 'grid';
+        rerenderOriginals();
         break;
       }
       case 'cert-zoom': openCertViewer(+t.dataset.i); break;
@@ -1053,10 +1130,7 @@
      ====================================================================== */
   // re-render Originals when crossing the desktop breakpoint
   desktopMQ.addEventListener?.('change', () => {
-    if (state.stage !== 'home') return;
-    const scene = $('#originals');
-    if (!scene) return;
-    state.cleanups.forEach((fn) => { try { fn(); } catch { /* noop */ } });
+    if (state.stage !== 'home' || !$('#originals')) return;
     renderSite();
   });
 
