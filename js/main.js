@@ -42,7 +42,7 @@
   };
 
   /* ---------- state ---------- */
-  const state = { stage: 'opening', profileId: 'musthaq', cleanups: [], origCleanups: [], overlays: [], season: seasons.length - 2, skillCat: 0, origCat: 'all', origView: 'rail', certCat: 'all', certAll: false, resumeOpen: false };
+  const state = { stage: 'opening', profileId: 'musthaq', cleanups: [], origCleanups: [], overlays: [], season: seasons.length - 2, skillCat: 0, origCat: 'all', origView: 'grid', certCat: 'all', certAll: false, resumeOpen: false };
   let uid = 0;
 
   /* ======================================================================
@@ -364,44 +364,39 @@
   ];
   const matchOrigCat = (p, id) => (id === 'all' ? true : id === 'ads' ? (p.category === 'ads' || Boolean(p.caseStudy)) : p.category === id);
   const filteredProjects = () => projects.filter((p) => matchOrigCat(p, state.origCat));
-  const pinnedMode = () => desktopMQ.matches && !reduced();
   function projectCard(p) {
     const count = p.images ? p.images.length : 0;
-    return `<article class="pcard reveal-x"><div data-tilt="5"><div class="pcard-box" role="button" tabindex="0" data-cursor="view" data-act="open-project" data-id="${p.id}" aria-label="Open ${esc(p.title)}">
-      ${projectArt(p)}
-      <div class="pcard-top"><span>PROJECT</span>${p.caseStudy ? '<span class="pcard-cs">Case Study</span>' : ''}${count ? `<span class="pcard-count">${count} ${count === 1 ? 'photo' : 'photos'}</span>` : ''}</div><span class="pcard-year">${esc(p.year)}</span>
+    return `<article class="pcard reveal-x"><div class="pcard-box" role="button" tabindex="0" data-cursor="view" data-act="open-project" data-id="${p.id}" aria-label="Open ${esc(p.title)}">
+      <div class="pcard-media">${projectArt(p)}
+        <div class="pcard-top">${p.caseStudy ? '<span class="pcard-cs">Case Study</span>' : '<span>PROJECT</span>'}${count ? `<span class="pcard-count">${count} ${count === 1 ? 'photo' : 'photos'}</span>` : ''}</div><span class="pcard-year">${esc(p.year)}</span>
+      </div>
       <div class="pcard-bot"><p class="g">${esc(p.genre)}</p><h3>${esc(p.title)}</h3><p class="l">${esc(p.logline)}</p>
         <div class="stack">${p.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
         <div class="pcard-actions"><span class="btn sm">▶ View Project</span>
           ${p.link ? `<a class="btn sm ghost" href="${esc(p.link)}" target="_blank" rel="noreferrer" data-cursor="link" data-stop>Visit Live ↗</a>` : ''}
           ${p.github ? `<a class="btn sm ghost" href="${esc(p.github)}" target="_blank" rel="noreferrer" data-cursor="link" data-stop>GitHub ↗</a>` : ''}</div></div>
-    </div></div></article>`;
+    </div></article>`;
   }
   function origTools() {
     const count = (id) => projects.filter((p) => matchOrigCat(p, id)).length;
-    const isGrid = state.origView === 'grid';
+    const isRail = state.origView === 'rail';
     return `<div class="orig-tools gutter">
       <div class="orig-filters" role="group" aria-label="Filter projects">${ORIG_CATS.map((c) => `<button type="button" class="chip${state.origCat === c.id ? ' on' : ''}" data-act="orig-filter" data-cat="${c.id}" aria-pressed="${state.origCat === c.id}">${esc(c.title)} <small>${count(c.id)}</small></button>`).join('')}</div>
-      <button type="button" class="btn sm ghost orig-view-btn" data-act="orig-view" aria-pressed="${isGrid}">${isGrid ? '◫ Filmstrip' : '⊞ Grid View'}</button>
+      <button type="button" class="btn sm ghost orig-view-btn" data-act="orig-view" aria-pressed="${isRail}">${isRail ? '⊞ Grid View' : '◫ Filmstrip'}</button>
     </div>`;
   }
   const origIntro = () => {
     const list = filteredProjects();
-    return `<div class="orig-intro"><p class="kicker">${list.length} ${list.length === 1 ? 'Original' : 'Originals'} · Live work</p><h2>ORIGINALS</h2>
-      <p class="d">Nano Wealth personal finance, verified Google &amp; Meta paid ad campaigns, Biller Bro billing software, Go Laban POS &amp; export websites — open any card for full metrics, case studies &amp; captures.</p>${state.origView === 'rail' && pinnedMode() ? '<p class="s">SCROLL TO BROWSE →</p>' : ''}</div>`;
+    return `<div class="orig-head gutter"><p class="kicker">${list.length} ${list.length === 1 ? 'Original' : 'Originals'} · Live work</p><h2>ORIGINALS</h2>
+      <p class="d">Nano Wealth personal finance, verified Google &amp; Meta paid ad campaigns, Biller Bro billing software, Go Laban POS &amp; export websites — open any card for full metrics, case studies &amp; captures.</p></div>`;
   };
   const origOutro = () => `<a class="outro-card" href="${esc(profile.links.github)}" target="_blank" rel="noreferrer" data-cursor="link"><span class="ar">↗</span><b>More on GitHub</b><small>${esc(profile.links.github.replace('https://', ''))}</small></a>`;
   function sceneOriginals() {
     const list = filteredProjects();
-    if (state.origView === 'grid') {
-      return `<div class="orig-grid-wrap"><div class="orig-grid-head gutter">${origIntro()}</div>${origTools()}
-        <div class="orig-grid gutter">${list.map(projectCard).join('')}${origOutro()}</div></div>`;
+    if (state.origView === 'rail') {
+      return `${origIntro()}${origTools()}<div class="orig-rail-wrap has-rail"><div class="rail rail-inner gutter">${list.map(projectCard).join('')}${origOutro()}</div></div>`;
     }
-    if (pinnedMode()) {
-      return `<div class="orig-pin" id="origPin"><div class="orig-sticky">${origTools()}<div class="orig-track gutter" id="origTrack" data-cursor="drag">${origIntro()}${list.map(projectCard).join('')}${origOutro()}</div>
-        <div class="orig-bar gutter"><span>ORIGINALS</span><div><i id="origBar"></i></div></div></div></div>`;
-    }
-    return `<div class="orig-rail"><div class="gutter">${origIntro()}</div>${origTools()}<div class="has-rail"><div class="rail rail-inner gutter">${list.map(projectCard).join('')}${origOutro()}</div></div></div>`;
+    return `${origIntro()}${origTools()}<div class="orig-grid gutter">${list.map(projectCard).join('')}${origOutro()}</div>`;
   }
   function rerenderOriginals() {
     const sec = $('#originals');
@@ -409,9 +404,8 @@
     disposeOriginals();
     sec.innerHTML = sceneOriginals();
     $$('.reveal-x', sec).forEach((el) => el.classList.add('in'));
-    initRails(sec);
+    initRails(sec, state.origCleanups);
     initOriginals();
-    bindTilt(sec);
     const secTop = sec.getBoundingClientRect().top + window.scrollY;
     if (window.scrollY > secTop) window.scrollTo({ top: secTop, behavior: 'auto' });
   }
@@ -588,8 +582,8 @@
     initOriginals();
   }
 
-  /* rail arrows (desktop hover) */
-  function initRails(root = document) {
+  /* rail arrows & drag (desktop hover) */
+  function initRails(root = document, bag = state.cleanups) {
     $$('.has-rail', root).forEach((wrap) => {
       if (wrap.dataset.railed) return;
       const rail = $('.rail', wrap);
@@ -608,42 +602,43 @@
       update();
       rail.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
+      bag.push(() => window.removeEventListener('resize', update));
     });
   }
 
-  /* pinned, horizontally-scrolling Originals (desktop) */
+  /* lightweight horizontal drag-to-scroll for Originals Filmstrip mode */
   function initOriginals() {
-    const pin = $('#origPin');
-    const track = $('#origTrack');
-    if (!pin || !track) return;
-    const bar = $('#origBar');
-    let dist = 0;
-    let x = 0;
-    let raf = 0;
-    let target = 0;
-    const measure = () => {
-      dist = Math.max(0, track.scrollWidth - window.innerWidth);
-      pin.style.height = `calc(100vh + ${dist}px)`;
-      update();
+    const rail = $('.orig-rail-wrap .rail-inner');
+    if (!rail) return;
+    let down = false, startX = 0, startScroll = 0, moved = false;
+    const onDown = (e) => {
+      if (e.button !== 0 || e.target.closest('a,button')) return;
+      down = true; moved = false; startX = e.clientX; startScroll = rail.scrollLeft;
     };
-    const update = () => {
-      const r = pin.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, pin.offsetHeight - window.innerHeight));
-      target = -p * dist;
-      bar.style.transform = `scaleX(${p})`;
-      if (!raf) raf = requestAnimationFrame(step);
+    const onMove = (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) { moved = true; rail.classList.add('dragging'); }
+      if (moved) rail.scrollLeft = startScroll - dx;
     };
-    const step = () => {
-      x += (target - x) * 0.14;
-      if (Math.abs(target - x) < 0.3) { x = target; raf = 0; } else raf = requestAnimationFrame(step);
-      track.style.transform = `translate3d(${x}px,0,0)`;
+    const onUp = () => {
+      if (!down) return;
+      down = false;
+      rail.classList.remove('dragging');
+      if (moved) {
+        const blockClick = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+        rail.addEventListener('click', blockClick, { capture: true, once: true });
+        setTimeout(() => rail.removeEventListener('click', blockClick, { capture: true }), 50);
+      }
     };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(track);
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', measure);
-    state.origCleanups.push(() => { ro.disconnect(); window.removeEventListener('scroll', update); window.removeEventListener('resize', measure); cancelAnimationFrame(raf); });
+    rail.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp);
+    state.origCleanups.push(() => {
+      rail.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    });
   }
 
   /* ======================================================================
@@ -653,15 +648,14 @@
     const nav = $('#nav');
     const cleanup = (fn) => state.cleanups.push(fn);
 
-    /* reveal on scroll */
-    const revealIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.reveal, .reveal-x, .words').forEach((el) => revealIO.observe(el));
+    /* reveal on scroll (without heavy scene scaling/blur lag) */
+    const revealIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
+    $$('.reveal, .reveal-x, .words').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) el.classList.add('in');
+      else revealIO.observe(el);
+    });
     cleanup(() => revealIO.disconnect());
-
-    /* scenes fade up out of black */
-    const sceneIO = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('pre'); sceneIO.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    $$('.scene:not(.originals-scene)').forEach((s) => { if (!reduced()) { s.classList.add('pre'); sceneIO.observe(s); } });
-    cleanup(() => sceneIO.disconnect());
 
     /* active nav link */
     const ids = ['top', ...order(), 'contact'];
@@ -707,12 +701,11 @@
           const r = cta.getBoundingClientRect();
           const p = clamp((vh - r.top) / (vh * 0.8));
           const e = clamp((p - 0.1) / 0.8);
-          ctaTitle.style.setProperty('--ls', `${0.6 - 0.58 * e}em`);
-          ctaTitle.style.setProperty('--bl', `${16 * (1 - e)}px`);
+          ctaTitle.style.setProperty('--ls', `${0.45 - 0.43 * e}em`);
           ctaTitle.style.setProperty('--op', e);
         }
       } else if (ctaTitle) {
-        ctaTitle.style.cssText = '--ls:.02em;--bl:0px;--op:1';
+        ctaTitle.style.cssText = '--ls:.02em;--op:1';
       }
 
       bars.forEach((b, i) => {
@@ -1034,7 +1027,7 @@
         $$('.season-tab').forEach((b, i) => b.setAttribute('aria-selected', String(i === state.season)));
         $('#seasonBody').innerHTML = seasonBody();
         initRails($('#seasonBody'));
-        bindTilt($('#seasonBody'));
+        bindTilt();
         break;
       }
       case 'skill-tab': {
@@ -1087,35 +1080,21 @@
     if (e.key === 'Escape' && $('.profile-menu')) toggleProfileMenu(false);
   });
 
-  /* tilt on pointer move (fine pointers only) */
-  function bindTilt(root = document) {
-    if (!fineMQ.matches || reduced()) return;
-    $$('[data-tilt]', root).forEach((el) => {
-      if (el.dataset.tiltBound) return;
-      el.dataset.tiltBound = '1';
-      const max = parseFloat(el.dataset.tilt) || 6;
-      el.style.transition = 'transform .35s var(--ease)';
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transition = 'transform .08s linear';
-        el.style.transform = `perspective(1000px) rotateY(${x * max * 2}deg) rotateX(${-y * max * 2}deg)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transition = 'transform .5s var(--ease)'; el.style.transform = ''; });
-    });
-  }
-  new MutationObserver(() => bindTilt()).observe(document.body, { childList: true, subtree: true });
+  /* tilt removed in favor of GPU-friendly CSS hover elevation */
+  function bindTilt() {}
 
-  /* custom cursor (fine pointers, no reduced motion) */
+  /* custom cursor (fine pointers, lightweight cached hit-test) */
   function initCursor() {
     if (!fineMQ.matches || reduced()) return;
     const c = $('#cursor');
     const LABELS = { view: 'VIEW', play: '▶', link: '↗', drag: '↔', close: '✕' };
     document.documentElement.classList.add('has-cursor');
+    let lastEl = null;
     window.addEventListener('pointermove', (e) => {
       c.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
-      c.classList.add('visible');
+      if (!c.classList.contains('visible')) c.classList.add('visible');
+      if (e.target === lastEl) return;
+      lastEl = e.target;
       const tagged = e.target.closest?.('[data-cursor]');
       const mode = tagged?.dataset.cursor;
       const link = !tagged && e.target.closest?.('a,button,[role="button"]');

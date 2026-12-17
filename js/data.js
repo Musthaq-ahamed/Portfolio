@@ -1124,8 +1124,7 @@ window.PORTFOLIO = {
       "detail": "Runner-up in the 2024 short film contest, awarded by the Tamil Nadu Minister of Higher Education.",
       "photos": [
         "assets/achievements/short-film/01-minister-certificate.jpg",
-        "assets/achievements/short-film/02-minister-certificate.jpg",
-        "assets/achievements/short-film/03-trophy-with-faculty.jpg"
+        "assets/achievements/short-film/02-minister-certificate.jpg"
       ]
     },
     {
@@ -1136,7 +1135,8 @@ window.PORTFOLIO = {
       "detail": "Received the Unwavering Supporter recognition for the project NanoFly InfoTech delivered for the college.",
       "photos": [
         "assets/achievements/unwavering-supporter/01-college-day-award.jpg",
-        "assets/achievements/unwavering-supporter/02-nanofly-sethu-collaboration.jpg"
+        "assets/achievements/unwavering-supporter/02-trophy-with-faculty.jpg",
+        "assets/achievements/unwavering-supporter/03-nanofly-sethu-collaboration.jpg"
       ]
     },
     {
